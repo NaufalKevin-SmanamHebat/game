@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator Politik Indonesia: Menuju 2024</title>
+<style>
+:root{--bg:#eef1f0;--card:#fff;--ink:#14272b;--line:#c5d0cd;--accent:#0a9396;--accent2:#f77f00;--muted:#5f7478;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1c1f;--card:#16292d;--ink:#e7efed;--line:#2f4a50;--muted:#9db3b7;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:auto;padding:14px 14px 70px}
+h1{font:700 1.45rem/1.2 Georgia,serif;background:linear-gradient(100deg,#c1121f,#f77f00 45%,#7b2cbf);color:#fff;padding:16px 18px;border-radius:14px;margin:0 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+h2{font:600 1.15rem Georgia,serif;margin:0 0 8px}
+h3{font:600 1.02rem Georgia,serif;margin:14px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:14px;margin:12px 0;overflow-x:auto;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);padding:8px 11px;margin:3px;border-radius:9px}
+button{cursor:pointer;transition:transform .12s,border-color .12s}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px 5px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.84rem;text-transform:uppercase;letter-spacing:.4px}
+.lg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;margin-right:6px;text-shadow:0 1px 2px rgba(0,0,0,.5);flex:0 0 auto;font-size:13px}
+small{display:block;font-size:11.5px;opacity:.85;line-height:1.35}
+.scroll{overflow-x:auto;padding-bottom:4px}
+.peta{width:100%;min-width:700px;display:block}
+.peta polygon{stroke:#0e1c1f;stroke-width:.6;cursor:pointer;transition:filter .18s,stroke-width .18s;vector-effect:non-scaling-stroke}
+.peta polygon:hover{filter:brightness(1.22)}
+.peta .on{stroke:var(--ink);stroke-width:2.5;animation:denyut 1.1s 2}
+@keyframes denyut{50%{opacity:.5}}
+@keyframes tumbuh{from{width:0}}
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}}
+.br{display:flex;align-items:center;gap:8px;margin:4px 0}
+.br .nm{width:78px;flex:0 0 auto;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .track{flex:1;height:12px;background:rgba(127,127,127,.16);border-radius:6px;overflow:hidden}
+.br .fill{height:100%;border-radius:6px;animation:tumbuh .7s ease-out}
+.br .val{width:58px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px}
+.ak{text-align:left;border-radius:12px;line-height:1.3}
+.ak:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.ak .t{font-weight:600;display:flex;align-items:center;gap:7px}
+.ak .ico{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.stat{background:linear-gradient(160deg,rgba(10,147,150,.14),rgba(10,147,150,.03));border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.stat b{display:block;font-size:1.16rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:auto;background:linear-gradient(100deg,#0a9396,#0b7f7a);color:#fff;padding:13px 15px;border-radius:12px;animation:muncul .35s;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+progress{width:100%;height:10px;accent-color:var(--accent2);border-radius:6px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+.dpr{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.dpr em{width:10px;height:10px;border-radius:50%;animation:muncul .3s backwards}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(247,127,0,.18);color:#b35c00;border:1px solid rgba(247,127,0,.4)}
+@media(prefers-color-scheme:dark){.badge{color:#f9b56b}}
+.badge.ok{background:rgba(10,147,150,.18);color:#0a7d80;border-color:rgba(10,147,150,.45)}
+@media(prefers-color-scheme:dark){.badge.ok{color:#5fd0d2}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kv{font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<h1>Simulator Politik Indonesia — Menuju 2024</h1>
+<div id="app"></div>
+</main>
+<script>
+/* ============================================================
+   DATA DASAR
+   ============================================================ */
+const P={PDIP:25387279,Golkar:23208654,Gerindra:20071708,PKB:16115655,NasDem:14660516,PKS:12781353,Demokrat:11283160,PAN:10984003,PPP:5878777,PSI:4260169,Perindo:1955154,Gelora:1281991,Hanura:1094588,Buruh:972910,Ummat:642545,PBB:484486,Garuda:406883,PKN:326800};
+const W="Aceh:13,Sumatera Utara:30,Sumatera Barat:14,Riau:13,Jambi:8,Sumatera Selatan:17,Bengkulu:4,Lampung:20,Bangka Belitung:3,Kepulauan Riau:4,DKI Jakarta:21,Jawa Barat:91,Jawa Tengah:77,DI Yogyakarta:8,Jawa Timur:87,Banten:22,Bali:9,Nusa Tenggara Barat:11,Nusa Tenggara Timur:13,Kalimantan Barat:12,Kalimantan Tengah:6,Kalimantan Selatan:11,Kalimantan Timur:8,Kalimantan Utara:3,Sulawesi Utara:6,Sulawesi Tengah:7,Sulawesi Selatan:24,Sulawesi Tenggara:6,Gorontalo:3,Sulawesi Barat:4,Maluku:4,Maluku Utara:3,Papua:3,Papua Barat:3,Papua Selatan:3,Papua Tengah:3,Papua Pegunungan:3,Papua Barat Daya:3".split(",").map(x=>{const[n,k]=x.split(":");return{n,k:+k}});
+const K19={PDIP:128,Golkar:85,Gerindra:78,NasDem:59,PKB:58,Demokrat:54,PKS:50,PAN:44,PPP:19};
+const C={PDIP:"#d7191c",Golkar:"#f2c300",Gerindra:"#8c2d19",PKB:"#1a9850",NasDem:"#23408e",PKS:"#f46d13",Demokrat:"#2b83ba",PAN:"#00a6c8",PPP:"#006837",PSI:"#e7298a",Perindo:"#5e3c99",Gelora:"#35b8a6",Hanura:"#b8860b",Buruh:"#ff7043",Ummat:"#444c5c",PBB:"#66a61e",Garuda:"#a6611a",PKN:"#c51b8a"};
+const L=["★","▲","◆","✿","☀","⬢","♣","✚"];
+const ID={PDIP:"Nasionalis, kerakyatan",Golkar:"Nasionalis, pembangunan",Gerindra:"Nasionalis",PKB:"Nasionalis religius, basis NU",NasDem:"Nasionalis",PKS:"Islam",Demokrat:"Nasionalis religius",PAN:"Nasionalis religius",PPP:"Islam",PSI:"Nasionalis, basis pemilih muda",Perindo:"Nasionalis",Gelora:"Nasionalis religius",Hanura:"Nasionalis",Buruh:"Buruh dan pekerja",Ummat:"Islam",PBB:"Islam",Garuda:"Nasionalis",PKN:"Nasionalis"};
+
+/* ============================================================
+   GEOMETRI PETA (perkiraan, bukan data resmi)
+   ============================================================ */
+const XY="0,0 1,1 1,2 2,2 2,3 3,3 2,4 3,4 4,3 3,1 4,5 4,6 5,6 5,7 6,6 3,5 7,7 8,7 9,7 5,2 6,3 7,3 7,2 7,1 11,1 10,2 9,4 10,4 10,1 9,3 12,4 12,2 16,2 14,3 16,4 15,3 16,3 13,2".split(" ").map(x=>x.split(",").map(Number));
+const LL="96.8,4.3 99,2.3 100.5,-.7 101.8,.6 102.7,-1.6 104,-3.2 102.3,-3.6 105,-4.9 106.3,-2.5 104.5,.9 106.8,-6.2 107.6,-6.9 110,-7.2 110.4,-7.9 112.7,-7.7 106,-6.5 115.1,-8.4 117.5,-8.7 121.5,-9 110.5,0 113.2,-1.6 115.4,-2.9 116.7,.6 116.5,3 124.3,1.1 121,-1.4 120,-4 122,-4 122.5,.7 119.3,-2.6 129,-3.2 127.8,.8 139.5,-3 133,-1.8 139.8,-7.3 136,-3.6 138.9,-4.2 131.8,-1.1".split(" ").map(x=>x.split(",").map(Number));
+const PL=[
+ ["0-7","95.2,5.6 97.5,5.2 100,2.5 103.5,.5 103.8,-1 106,-2.8 105.9,-5.9 104.5,-5.9 101,-3 98.5,1.5"],
+ ["8","105.1,-1.6 106,-1.5 106.8,-2.6 106,-3.1"],
+ ["8","107.6,-2.6 108.3,-2.6 108.2,-3.3 107.6,-3.2"],
+ ["9","104,1.3 104.7,1.2 104.6,.7 104,.8"],
+ ["9","108,4.2 108.5,4 108.3,3.6 107.9,3.9"],
+ ["11-15","105.2,-6.7 106,-5.9 108.5,-6.3 110.8,-6.4 112.6,-6.9 114.4,-7.7 114.5,-8.6 111,-8.3 108,-7.8 106.4,-7.4"],
+ ["10","106.55,-5.95 107.1,-5.95 107.1,-6.45 106.55,-6.45"],
+ ["16","114.6,-8.1 115.5,-8.2 115.6,-8.5 115.1,-8.85"],
+ ["17","115.9,-8.4 116.7,-8.3 116.6,-8.9 116,-8.9"],
+ ["17","116.8,-8.5 119,-8.3 119,-8.8 117,-9.1"],
+ ["18","119.8,-8.4 123,-8.1 122.8,-8.8 120,-8.9"],
+ ["18","119,-9.4 120.8,-9.9 120.2,-10.3 119,-9.8"],
+ ["18","123.4,-10.3 125.1,-8.9 125,-9.6 123.8,-10.4"],
+ ["19-23","109,.8 109.6,2 111.8,1 114.5,1.4 115.8,4.3 117.8,4.2 119,1 117.5,.8 116.5,-2.2 116,-3.8 114.5,-4.1 110.2,-3 109.2,-.8"],
+ ["24-29","118.8,-2.7 119.8,0 120.3,1 123,.9 125.2,1.7 124.4,.4 121,.4 120.2,-.5 121,-1.4 123.4,-.9 121.8,-1.9 123.2,-4 122.8,-4.6 121.6,-4.8 121,-2.7 120.4,-3 120.4,-5.6 119.4,-5.4 119.6,-3.5"],
+ ["30","127.9,-3 130.8,-3.1 130.7,-3.8 128,-3.5"],
+ ["30","126,-3.1 127.2,-3.3 126.8,-3.8 126.1,-3.6"],
+ ["31","127.5,2.2 128.1,1.9 128,1.2 128.8,.3 127.9,.4 127.9,-.8 127.5,.5"],
+ ["32-37","131,-1 132.5,-.4 134,-.9 134.5,-2.5 135.5,-3.3 137.8,-1.5 141,-2.6 141,-9.1 139,-8.1 137.7,-8.4 138.8,-7 136,-4.6 132.8,-4 132,-2.8 133.8,-2.2 132,-2"]
+];
+const xy=([a,b])=>[(a-95)*20,(6.5-b)*20];
+function potong(Poly,a,b){const d=p=>(p[0]-(a[0]+b[0])/2)*(b[0]-a[0])+(p[1]-(a[1]+b[1])/2)*(b[1]-a[1]),o=[];Poly.forEach((p,i)=>{const q=Poly[(i+1)%Poly.length],x=d(p),y=d(q);if(x<=0)o.push(p);if(x*y<0){const t=x/(x-y);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}});return o}
+const SEL=[];
+for(const[g,t]of PL){const[a,b=a]=g.split("-").map(Number),Poly=t.split(" ").map(x=>xy(x.split(",").map(Number)));for(let i=a;i<=b;i++){let c=Poly;for(let j=a;j<=b;j++)if(i!==j)c=potong(c,xy(LL[i]),xy(LL[j]));SEL.push([i,c.map(p=>p.map(Math.round).join(",")).join(" ")])}}
+const urut=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]);
+const INF=[1.2,1.15,1.15,1.15,1.2,1.2,1.25,1.1,1.25,1.2,.9,1,1,.95,1,1,1,1.2,1.5,1.35,1.35,1.25,1.25,1.5,1.25,1.35,1.15,1.35,1.3,1.35,1.6,1.6,1.8,1.7,1.9,2,2,1.7];
+
+/* ============================================================
+   AKSI — [ikon, nama, biaya, org, citra, loyal, dana, cakupan]
+   cakupan 'p' = provinsi, 'n' = nasional
+   ============================================================ */
+const A=[
+ ["📣","Kampanye terbuka",5,1,1,0,0,"p"],
+ ["🚶","Blusukan",3,1,0,1,0,"p"],
+ ["🏢","Bangun cabang",8,3,0,0,0,"p"],
+ ["🧑‍🤝‍🧑","Rekrut kader",6,2,0,-2,0,"p"],
+ ["📺","Iklan televisi",12,0,4,0,0,"n"],
+ ["📱","Kampanye media sosial",4,0,1,0,0,"n"],
+ ["📜","Terbitkan manifesto",7,0,3,2,0,"n"],
+ ["🎤","Debat publik",2,0,null,0,0,"n"],
+ ["🤝","Konsolidasi internal",5,0,0,8,0,"n"],
+ ["🎓","Sekolah kader",6,1,0,4,0,"p"],
+ ["💰","Galang dana",0,0,-2,0,15,"n"],
+ ["🍚","Bakti sosial",9,1,3,0,0,"p"],
+ ["🛣️","Bangun infrastruktur",10,2,1,2,0,"p"],
+ ["🕌","Kunjungi tokoh agama",4,1,1,1,0,"p"],
+ ["🏭","Kunjungi buruh & pabrik",5,1,1,0,0,"p"],
+ ["👩‍🌾","Sapa petani & nelayan",5,1,2,0,0,"p"],
+ ["🗳️","Operasi senyap",7,0,-1,-1,0,"n"],
+ ["📊","Survei internal",3,0,0,1,0,"n"],
+ ["🎯","Fokus provinsi kunci",6,2,0,0,0,"p"],
+ ["💼","Kunjungi pengusaha",6,0,0,0,8,"n"],
+ ["📰","Konferensi pers",3,0,1,0,0,"n"],
+ ["🚩","Aksi massa",4,1,0,1,-2,"p"]
+];
+const hargaAksi=(n,i=S?S.prov:0)=>A[n][7]==="n"?A[n][2]:Math.max(1,Math.round(A[n][2]*faktor(i)));
+const faktor=i=>(.7+W[i].k/91)*INF[i];
+
+/* ============================================================
+   EVENT — [narasi, [pilihan...]]
+   pilihan: [teks, dana, citra, loyal, efekKhusus]
+   efekKhusus: {org:2, koal:10, skandal:1, nasional:5, acak:1}
+   ============================================================ */
+const EV=[
+ ["Harga beras naik tajam dan menjadi sorotan nasional.",[
+  ["Gelar pasar murah (Rp8 M)",-8,3,0,{org:1}],
+  ["Kritik pemerintah",0,1,-4,{nasional:2}],
+  ["Diam saja",0,-2,0,{}]]],
+ ["Kader daerah tersangkut kasus korupsi.",[
+  ["Pecat segera",0,1,-8,{}],
+  ["Bela kader",0,-6,5,{skandal:1}],
+  ["Audit internal (Rp5 M)",-5,0,0,{org:1}]]],
+ ["Banjir besar melanda beberapa daerah.",[
+  ["Kirim bantuan (Rp10 M)",-10,4,2,{}],
+  ["Kirim relawan",0,1,1,{}],
+  ["Abaikan",0,-3,-3,{}]]],
+ ["Faksi internal menuntut posisi strategis.",[
+  ["Akomodasi (Rp6 M)",-6,0,8,{}],
+  ["Tegas menolak",0,1,-10,{}],
+  ["Musyawarah",0,0,2,{}]]],
+ ["Isu SARA menyerang kandidat Anda di media sosial.",[
+  ["Bantah tegas",0,2,-1,{}],
+  ["Laporkan ke Bawaslu (Rp3 M)",-3,1,0,{}],
+  ["Biarkan menghilang",0,-3,0,{}]]],
+ ["Debat capres digelar; performa Anda jadi sorotan.",[
+  ["Serang lawan",0,3,-3,{nasional:3}],
+  ["Fokus program",0,2,1,{nasional:2}],
+  ["Main aman",0,-1,0,{}]]],
+ ["Hoaks tentang program partai viral di WhatsApp.",[
+  ["Klarifikasi cepat",0,2,0,{}],
+  ["Operasi balik (Rp4 M)",-4,1,-1,{}],
+  ["Abaikan",0,-2,0,{}]]],
+ ["Petani dan nelayan mengeluh harga komoditas jatuh.",[
+  ["Blusukan ke desa",0,2,1,{org:1}],
+  ["Program subsidi (Rp9 M)",-9,3,2,{}],
+  ["Simpan untuk kampanye",0,-2,-1,{}]]],
+ ["Partai lain menawarkan koalisi dengan syarat kursi.",[
+  ["Terima (Rp10 M)",-10,0,0,{koal:20}],
+  ["Tolak halus",0,1,1,{}],
+  ["Negosiasi ulang (Rp4 M)",-4,0,0,{koal:8}]]],
+ ["Serangan fajar dan politik uang mulai marak.",[
+  ["Laporkan ke Bawaslu",0,2,0,{}],
+  ["Ikut praktik (Rp7 M)",-7,1,-4,{skandal:1}],
+  ["Abaikan",0,-1,0,{}]]],
+ ["Bencana alam di daerah basis massa Anda.",[
+  ["Buka dapur umum (Rp6 M)",-6,3,3,{}],
+  ["Kunjungi lokasi",0,1,1,{}],
+  ["Kirim pesan duka",0,0,0,{}]]],
+ ["Media nasional menuduh Anda flip-flop soal kebijakan.",[
+  ["Akui dan perbaiki",0,2,0,{}],
+  ["Bela diri keras",0,1,-2,{}],
+  ["Serang balik media",0,-3,1,{}]]],
+ ["Kelompok relawan muda menggelar kampanye kreatif gratis.",[
+  ["Dukung penuh",0,2,2,{}],
+  ["Arahkan ke isu",0,1,1,{}],
+  ["Batasi",0,-1,-1,{}]]],
+ ["Ada tawaran sponsor gelap dengan syarat kebijakan.",[
+  ["Terima (dana +18, citra -6)",18,-6,-2,{skandal:1}],
+  ["Tolak",0,2,1,{}],
+  ["Diam",0,0,0,{}]]],
+ ["Tokoh populer menyatakan dukungan terbuka.",[
+  ["Manfaatkan (Rp5 M)",-5,3,1,{}],
+  ["Terima tanpa biaya",0,1,0,{}],
+  ["Tolak",0,-1,0,{}]]],
+ ["Survei internal menunjukkan elektabilitas stagnan.",[
+  ["Ganti strategi (Rp4 M)",-4,0,2,{}],
+  ["Perkuat basis",0,1,2,{org:1}],
+  ["Abaikan",0,-1,0,{}]]],
+ ["Sekelompok mahasiswa demo menuntut transparansi partai.",[
+  ["Dialog terbuka",0,2,1,{}],
+  ["Kirim perwakilan",0,1,0,{}],
+  ["Abaikan",0,-2,-1,{}]]],
+ ["Pemilu daerah di satu provinsi jadi ajang uji kekuatan.",[
+  ["Kirim tim (Rp6 M)",-6,1,0,{org:2}],
+  ["Fokus nasional",0,0,0,{}],
+  ["Dukung calon lokal",0,1,1,{}]]],
+ ["Anggaran kampanye menipis menjelang bulan krusial.",[
+  ["Hemat ketat",0,-1,1,{}],
+  ["Pinjaman bank (dana +12, citra -2)",12,-2,0,{}],
+  ["Galang donasi (dana +8)",8,0,0,{}]]],
+ ["Pesaing menyerang rekam jejak Anda di debat terbuka.",[
+  ["Balas dengan data",0,2,0,{nasional:2}],
+  ["Serang balik",0,1,-2,{}],
+  ["Diam",0,-2,0,{}]]],
+ ["Program bantuan sosial pemerintah disorot media.",[
+  ["Dukung",0,2,0,{}],
+  ["Kritik",0,1,1,{}],
+  ["Netral",0,0,0,{}]]],
+ ["Aktivis lingkungan menantang posisi Anda soal tambang.",[
+  ["Sambut dialog",0,2,0,{}],
+  ["Tegas pro-investasi",0,1,-1,{}],
+  ["Hindari",0,-1,0,{}]]],
+ ["Dugaan penyalahgunaan dana partai muncul di media.",[
+  ["Buka laporan ke publik",0,2,-1,{}],
+  ["Bungkam",0,-3,0,{skandal:1}],
+  ["Audit independen (Rp7 M)",-7,1,0,{}]]],
+ ["Anak muda mengeluh soal lapangan kerja di kota besar.",[
+  ["Program pelatihan (Rp7 M)",-7,3,1,{}],
+  ["Janji kebijakan",0,1,0,{}],
+  ["Abaikan",0,-2,-1,{}]]],
+ ["Musim kampanye dimulai; semua mata tertuju.",[
+  ["Kampanye besar-besaran (Rp12 M)",-12,4,1,{}],
+  ["Kampanye tertarget (Rp6 M)",-6,2,1,{org:1}],
+  ["Main aman",0,0,0,{}]]],
+ ["Satu partai kecil menawarkan bergabung ke koalisi.",[
+  ["Terima (koal +12)",0,1,0,{koal:12}],
+  ["Tolak",0,0,1,{}],
+  ["Tunda",0,0,0,{}]]],
+ ["Beredar video lama Anda yang kontroversial.",[
+  ["Klarifikasi",0,1,0,{}],
+  ["Minta maaf",0,2,-1,{}],
+  ["Serang penyebar",0,-3,1,{}]]],
+ ["Kelompok guru dan tenaga kesehatan menuntut kesejahteraan.",[
+  ["Dukung tuntutan",0,2,1,{}],
+  ["Janji program",0,1,0,{}],
+  ["Abaikan",0,-2,-1,{}]]],
+ ["Penghitungan cepat awal beredar di media.",[
+  ["Rilis survei sendiri",0,1,0,{}],
+  ["Tenang",0,0,1,{}],
+  ["Serang lembaga survei",0,-2,0,{}]]],
+ ["Kampanye di provinsi terpencil butuh biaya besar.",[
+  ["Kirim tim (Rp9 M)",-9,1,1,{org:2}],
+  ["Cukup relawan",0,0,1,{}],
+  ["Lewati",0,-1,0,{}]]],
+ ["Harga BBM naik dan memicu gelombang protes.",[
+  ["Dukung penyesuaian",0,0,-2,{}],
+  ["Kritik keras pemerintah",0,2,1,{nasional:2}],
+  ["Abaikan",0,-2,0,{}]]],
+ ["Partai Anda dituduh menerima donasi ilegal.",[
+  ["Buka buku kas",0,2,0,{}],
+  ["Bantah keras",0,-1,1,{skandal:1}],
+  ["Audit eksternal (Rp8 M)",-8,1,0,{}]]],
+ ["Debat terbuka soal luar negeri; posisi Anda diuji.",[
+  ["Tegas nasionalis",0,2,0,{nasional:2}],
+  ["Seimbang",0,1,1,{}],
+  ["Hindari isu",0,-1,0,{}]]],
+ ["Serangan cyber menyerang sistem data partai.",[
+  ["Perbaiki keamanan (Rp5 M)",-5,1,0,{}],
+  ["Laporkan ke polisi",0,0,0,{}],
+  ["Abaikan",0,-2,0,{}]]],
+ ["Kelompok difabel meminta program inklusif.",[
+  ["Umumkan program (Rp6 M)",-6,3,1,{}],
+  ["Dukung pernyataan",0,1,0,{}],
+  ["Abaikan",0,-2,-1,{}]]],
+ ["Media asing mewawancarai Anda soal demokrasi.",[
+  ["Jawab terbuka",0,2,0,{nasional:2}],
+  ["Hati-hati",0,1,0,{}],
+  ["Tolak",0,-1,0,{}]]],
+ ["Pesaing membocorkan data internal partai Anda.",[
+  ["Selidiki (Rp4 M)",-4,1,0,{}],
+  ["Bantah",0,0,0,{}],
+  ["Serang balik",0,-2,1,{}]]],
+ ["Program kesehatan gratis diusulkan partai lain.",[
+  ["Usulkan versi lebih baik (Rp8 M)",-8,3,1,{}],
+  ["Dukung",0,1,0,{}],
+  ["Kritik biaya",0,1,-1,{}]]],
+ ["Musim hujan menyebabkan kampanye tertunda.",[
+  ["Alihkan ke media sosial",0,1,0,{}],
+  ["Tunda",0,0,0,{}],
+  ["Tetap turun lapangan",0,1,1,{}]]],
+ ["Serikat pekerja menuntut upah naik.",[
+  ["Dukung",0,2,1,{}],
+  ["Dukung dengan syarat",0,1,0,{}],
+  ["Abaikan",0,-2,-1,{}]]],
+ ["Isu agama memanas menjelang pemilu.",[
+  ["Serukan kerukunan",0,2,1,{}],
+  ["Diam",0,0,0,{}],
+  ["Ikut arus",0,1,-2,{skandal:1}]]],
+ ["Kelompok separatis mengangkat isu di media.",[
+  ["Tegas NKRI",0,2,0,{nasional:2}],
+  ["Ajak dialog",0,1,1,{}],
+  ["Abaikan",0,-1,0,{}]]],
+ ["Beredar daftar caleg bermasalah dari partai Anda.",[
+  ["Ganti caleg",0,1,-1,{}],
+  ["Bela caleg",0,-2,1,{}],
+  ["Audit internal (Rp5 M)",-5,0,0,{}]]],
+ ["Selebritas populer mengkritik partai Anda.",[
+  ["Balas santai",0,1,0,{}],
+  ["Serang balik",0,-1,0,{}],
+  ["Abaikan",0,0,0,{}]]],
+ ["Kampanye di kampus menuai protes mahasiswa.",[
+  ["Dialog dengan mahasiswa",0,2,1,{}],
+  ["Lanjutkan kampanye",0,0,0,{}],
+  ["Batalkan",0,-1,0,{}]]]
+];
+
+/* ============================================================
+   STATE & UTIL
+   ============================================================ */
+let S=null,app=document.getElementById("app"),lihat="",pesan="";
+let tabProv="kursi";
+let pilihPartaiUI=null; // untuk pilihan partai sebelum mulai
+const f=n=>Math.round(n).toLocaleString("id-ID");
+const cl=x=>Math.max(0,Math.min(100,x));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return(h%1000)/1000}
+const col=q=>S&&q===S.p?S.warna:C[q]||"#777";
+const lambang=q=>`<span class="lg" style="background:${col(q)}">${q===S.p?esc(S.logo):esc(q[0])}</span>`;
+const tgl=()=>new Date(2023,S.t,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+const sisa=()=>Math.max(0,14-S.t);
+const koal=()=>(K19[S.p]||0)+(S.koal||0);
+function beres(d){
+  d.t=Math.min(d.t||0,13);d.hasil=null;
+  if(![1,2,3,4].includes(d.pt))d.pt=4;
+  for(const[k,v]of[["uang",50],["citra",50],["loyal",70],["skandal",0]])if(!Number.isFinite(d[k]))d[k]=v;
+  d.warna=/^#[0-9a-f]{6}$/i.test(d.warna)?d.warna:C[d.p]||"#7b2cbf";
+  d.logo=L.includes(d.logo)?d.logo:"★";
+  d.koal=d.koal||0;d.org=d.org||{};
+  return d;
+}
+
+/* ============================================================
+   MODEL SUARA
+   ============================================================ */
+function suara(i){
+  const all={...P};
+  if(!(S.p in all))all[S.p]=1500000;
+  const r={};let tot=0;
+  for(const[q,v]of Object.entries(all)){
+    let x=v*(0.45+1.1*hash(q+W[i].n));
+    if(q===S.p){
+      x*=1+(S.org[i]||0)/25+(S.citra-50)/80+(S.loyal-70)/200;
+      x*=1-(S.skandal||0)*0.04;
+    }else if(q===S.p){
+      x*=1;
+    }
+    r[q]=Math.max(x,1);tot+=r[q];
+  }
+  for(const q in r)r[q]/=tot;
+  return r;
+}
+function nasional(){const r={};let T=0;W.forEach((w,i)=>{const s=suara(i);T+=w.k;for(const q in s)r[q]=(r[q]||0)+s[q]*w.k});for(const q in r)r[q]/=T;return r}
+function sainte(v,k){const s={};while(k--){let b,m=-1;for(const q in v){const x=v[q]/(2*(s[q]||0)+1);if(x>m){m=x;b=q}}s[b]=(s[b]||0)+1}return s}
+function kursiProvinsi(i,lolos){const s=suara(i),v={};lolos.forEach(q=>v[q]=s[q]);return sainte(v,W[i].k)}
+function pemilu(){
+  const nas=nasional();
+  const lolos=Object.keys(nas).filter(q=>nas[q]*100>=S.pt);
+  const kursi={};const perProv=[];
+  W.forEach((w,i)=>{
+    const kp=kursiProvinsi(i,lolos);
+    perProv.push({i,kp,nas:nas});
+    for(const[q,n]of Object.entries(kp))kursi[q]=(kursi[q]||0)+n;
+  });
+  // Pilpres simulasi
+  let nat=0,kuat=0,T=0;
+  W.forEach((w,i)=>{
+    const x=cl(14+suara(i)[S.p]*100+(S.citra-50)*.6+(S.org[i]||0)*2+hash("capres"+w.n)*20-10)/100;
+    nat+=x*w.k;T+=w.k;if(x>=.2)kuat++;
+  });
+  nat/=T;
+  let pres;
+  if(koal()<115)pres="Tidak bisa mencalonkan (koalisi kurang dari 115 kursi)";
+  else if(nat>.5&&kuat>W.length/2)pres="Menang satu putaran";
+  else if(nat>.3)pres=(nat+(S.citra-50)/200+S.loyal/1000>.4)?"Lolos putaran kedua dan menang":"Lolos putaran kedua, lalu kalah";
+  else pres="Gagal di putaran pertama";
+  S.hasil={nas,kursi,perProv,nat,kuat,pres,lolos};
+}
+
+/* ============================================================
+   AKSI & EVENT
+   ============================================================ */
+function efekTeks(a,n){
+  const k=[];
+  if(a[2])k.push(`Rp${hargaAksi(n)} M`);
+  if(a[3])k.push(`organisasi +${a[3]}`);
+  if(a[4]===null)k.push("citra acak -3..+7");
+  else if(a[4])k.push(`citra ${a[4]>0?"+":""}${a[4]}`);
+  if(a[5])k.push(`loyalitas ${a[5]>0?"+":""}${a[5]}`);
+  if(a[6])k.push(`dana +${a[6]}`);
+  return k.join(", ");
+}
+function aksi(n){
+  const a=A[n],i=S.prov;
+  if(!S.ap||S.ev!==null||S.uang<hargaAksi(n))return;
+  const sebelum=nasional()[S.p];
+  S.ap--;
+  S.uang+=a[6]-hargaAksi(n);
+  const c=a[4]===null?Math.floor(Math.random()*11)-3:a[4];
+  S.citra=cl(S.citra+c);
+  S.loyal=cl(S.loyal+a[5]);
+  if(a[3])S.org[i]=Math.min(15,(S.org[i]||0)+a[3]);
+  const d=(nasional()[S.p]-sebelum)*100;
+  pesan=`${a[0]} ${a[1]}: citra ${c>=0?"+":""}${c}, nasional ${d>=0?"+":""}${d.toFixed(2)} poin${a[3]?" ("+W[i].n+")":""}`;
+  S.log.unshift(`${tgl()}: ${pesan}`);
+  save("auto");draw();pesan="";
+}
+function pilihEvent(j){
+  const o=EV[S.ev][1][j];
+  if(S.uang+o[1]<0){alert("Dana tidak cukup");return}
+  S.uang+=o[1];
+  S.citra=cl(S.citra+o[2]);
+  S.loyal=cl(S.loyal+o[3]);
+  const e=o[4]||{};
+  if(e.org){const i=S.prov;S.org[i]=Math.min(15,(S.org[i]||0)+e.org)}
+  if(e.koal)S.koal=(S.koal||0)+e.koal;
+  if(e.skandal)S.skandal=(S.skandal||0)+e.skandal;
+  if(e.nasional)S.citra=cl(S.citra+e.nasional*0.5);
+  pesan=`${EV[S.ev][0]} → ${o[0]}`;
+  S.log.unshift(`${tgl()}: ${pesan}`);
+  S.ev=null;save("auto");draw();pesan="";
+}
+function lanjut(){
+  if(S.ev!==null)return;
+  S.t++;S.ap=3;S.uang+=10;
+  S.citra+=(50-S.citra)*.04;
+  if(S.t>=14)pemilu();
+  else if(Math.random()<.45)S.ev=Math.floor(Math.random()*EV.length);
+  save("auto");draw();
+}
+function lobi(){
+  if(!S.ap||S.ev!==null||S.uang<10||koal()>=115)return;
+  S.ap--;S.uang-=10;S.koal=(S.koal||0)+25;
+  pesan=`Lobi berhasil: koalisi kini ${koal()} kursi`;
+  S.log.unshift(`${tgl()}: ${pesan}`);
+  save("auto");draw();pesan="";
+}
+
+/* ============================================================
+   PETA & UI
+   ============================================================ */
+function peta(){
+  const sh=W.map((w,i)=>suara(i));
+  const top=sh.map(x=>lihat in x?lihat:urut(x)[0]);
+  const s=sh[S.prov];
+  const maxv=Math.max(...W.map((w,i)=>Math.max(...Object.values(sh[i]))));
+  return `<section>
+    <h3>Peta Indonesia <span class="badge">SIMULASI</span></h3>
+    <select aria-label="Tampilan peta" onchange="lihat=this.value;draw()">
+      <option value="">Partai terdepan</option>
+      ${Object.keys(sh[0]).map(q=>`<option ${q===lihat?"selected":""} value="${esc(q)}">Sebaran ${esc(q)}</option>`).join("")}
+    </select>
+    <div class="scroll"><svg viewBox="0 0 930 350" class="peta">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0a9396" stop-opacity=".25"/>
+          <stop offset="100%" stop-color="#0a9396" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="930" height="350" fill="url(#glow)" opacity=".5"/>
+      ${SEL.map(([i,p])=>{
+        const q=top[i];
+        const o=Math.round(22+78*sh[i][q]/maxv);
+        return `<polygon points="${p}" class="${S.prov===i?"on":""}"
+          style="fill:color-mix(in srgb,${col(q)} ${o}%,#fff)"
+          onclick="S.prov=${i};draw()">
+          <title>${W[i].n}: ${esc(q)} ${(sh[i][q]*100).toFixed(1)}% (${W[i].k} kursi)</title>
+        </polygon>`;
+      }).join("")}
+    </svg></div>
+    <div class="leg">${[...new Set(top)].map(q=>`<span>${lambang(q)}${esc(q)}</span>`).join("")}</div>
+    <small>Bentuk pulau & batas provinsi hanya perkiraan. Ketuk wilayah untuk memilih provinsi.</small>
+    <h3>${W[S.prov].n} — ${W[S.prov].k} kursi</h3>
+    <div class="kv">Organisasi ${S.org[S.prov]||0}/15 · Biaya aksi ${faktor(S.prov).toFixed(2)}× dasar (infrastruktur ${INF[S.prov]}×)</div>
+    ${urut(s).slice(0,6).map(q=>bar(q,s[q])).join("")}
+  </section>`;
+}
+const bar=(q,v,extra="")=>`<div class="br">${lambang(q)}<span class="nm">${esc(q)}</span><span class="track"><span class="fill" style="width:${Math.min(100,v*100)}%;background:${col(q)}"></span></span><span class="val">${(v*100).toFixed(1)}%</span>${extra}</div>`;
+
+function parlemen(k){
+  let n=0,o="";
+  urut(k).forEach(q=>{for(let j=0;j<k[q];j++,n++)o+=`<em style="background:${col(q)};animation-delay:${n*4}ms" title="${esc(q)}"></em>`});
+  return `<div class="dpr">${o}</div>`;
+}
+function tabel(h,r){return `<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`}
+
+function partaiAll(){
+  const n=nasional();
+  return `<section><h3>Semua partai <span class="badge">ketuk untuk rincian</span></h3>
+    ${urut(n).map(q=>`<details><summary>${bar(q,n[q])}</summary>
+      <p class="kv">${ID[q]||"Partai buatan Anda"}. Hasil nyata 2024 sebagai pembanding: suara ${q in P?f(P[q]):"belum ikut"}, kursi DPR ${K19[q]||0}.
+      Elektabilitas simulasi: ${(n[q]*100).toFixed(2)}%.<br>
+      Provinsi terkuat: ${W.map((w,i)=>[w.n,suara(i)[q]]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>`${x[0]} ${(x[1]*100).toFixed(1)}%`).join(", ")}.</p>
+    </details>`).join("")}</section>`;
+}
+
+function kursiPerProvinsi(){
+  if(!S.hasil)return "";
+  const {perProv,lolos}=S.hasil;
+  const qs=urut(S.hasil.kursi).filter(q=>lolos.includes(q));
+  return `<section>
+    <h3>Perolehan kursi per provinsi</h3>
+    <div class="tabs">
+      <button class="${tabProv==="kursi"?"on":""}" onclick="tabProv='kursi';draw()">Kursi</button>
+      <button class="${tabProv==="suara"?"on":""}" onclick="tabProv='suara';draw()">Suara</button>
+    </div>
+    <div class="scroll">${tabel(
+      ["Provinsi",...qs.map(q=>q),...(["suara"].includes(tabProv)?["Total"]:[])],
+      perProv.map(({i,kp})=>{
+        const s=suara(i);
+        return [W[i].n,...qs.map(q=>tabProv==="kursi"?(kp[q]||0):(s[q]*100).toFixed(1)+"%")].concat(tabProv==="suara"?["100%"]:[]);
+      })
+    )}</div>
+    <small>Kursi dihitung dengan Sainte-Laguë per dapil (simulasi).</small>
+  </section>`;
+}
+
+/* ============================================================
+   SIMPAN / MUAT
+   ============================================================ */
+function save(k){try{localStorage.setItem("spi24_"+k,JSON.stringify(S))}catch(e){if(k!=="auto")alert("Penyimpanan tidak tersedia, gunakan Ekspor.")}}
+function muat(k){try{const d=localStorage.getItem("spi24_"+k);if(d){S=beres(JSON.parse(d));draw()}else alert("Slot kosong")}catch(e){alert("Gagal memuat")}}
+function ekspor(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="simpanan.json";a.click()}
+function impor(e){e.files[0].text().then(t=>{try{const d=JSON.parse(t);if(!d.org||!d.p)throw 0;S=beres(d);draw()}catch(x){alert("Berkas tidak valid")}})}
+const simpanUI=()=>`<section>
+  ${[1,2,3].map(n=>`<button onclick="save(${n})">Simpan ${n}</button><button onclick="muat(${n})">Muat ${n}</button>`).join("")}
+  <button onclick="muat('auto')">Lanjutkan otomatis</button>
+  ${S?'<button onclick="ekspor()">Ekspor JSON</button><button onclick="S=null;draw()">Permainan baru</button>':""}
+  <label> Impor <input type="file" accept=".json" onchange="impor(this)"></label>
+</section>`;
+
+/* ============================================================
+   LAYAR AWAL — PILIH PARTAI / BUAT BARU
+   ============================================================ */
+function layarAwal(){
+  const daftar=Object.keys(P);
+  app.innerHTML=`<section>
+    <h2>Mulai permainan</h2>
+    <p>Pilih partai yang sudah ada, atau buat partai sendiri. Kamu memimpin partai dari Januari 2023 sampai pemungutan suara 14 Februari 2024.</p>
+    <h3>Pilih partai lama</h3>
+    <div class="grid">
+      ${daftar.map(q=>`<button class="ak" onclick="pilihPartai('${esc(q)}')">
+        <span class="t">${lambang(q)} ${esc(q)}</span>
+        <small>${ID[q]||""} · kursi 2019: ${K19[q]||0}</small>
+        <small>Suara 2024: ${f(P[q])}</small>
+      </button>`).join("")}
+    </div>
+    <h3>Atau buat partai sendiri</h3>
+    <input id="nm" placeholder="Nama partai baru" maxlength="24">
+    <label>Logo <select id="lo">${L.map(x=>`<option>${x}</option>`).join("")}</select></label>
+    <label>Warna <input id="wr" type="color" value="#7b2cbf"></label>
+    <br>
+    <h3>Ambang batas parlemen (parliamentary threshold)</h3>
+    <select id="pt">
+      <option value="1">1%</option>
+      <option value="2">2%</option>
+      <option value="3">3%</option>
+      <option value="4" selected>4% (aturan resmi 2024)</option>
+    </select>
+    <small>Partai dengan suara nasional di bawah ambang batas tidak mendapat kursi DPR.</small>
+    <br><br>
+    <button class="primary" onclick="mulaiBaru()">Mulai</button>
+  </section>`+simpanUI();
+  window.pilihPartai=function(q){
+    document.getElementById("nm").value=q;
+    document.getElementById("wr").value=C[q]||"#7b2cbf";
+    document.getElementById("lo").value="★";
+    document.getElementById("pt").value=4;
+    mulaiBaru(q);
+  };
+}
+function mulaiBaru(partai){
+  const nm=(partai||document.getElementById("nm").value||"").trim();
+  const logo=document.getElementById("lo").value;
+  const warna=document.getElementById("wr").value;
+  const pt=+document.getElementById("pt").value;
+  if(![1,2,3,4].includes(pt)){alert("Pilih ambang batas 1%–4%");return}
+  const nama=nm||"Partai Baru";
+  S={logo,warna,p:nama,t:0,uang:100,loyal:70,citra:50,org:{},pt,ap:3,prov:0,ev:null,log:[],hasil:null,koal:0,skandal:0};
+  save("auto");draw();
+}
+
+/* ============================================================
+   RENDER UTAMA
+   ============================================================ */
+function draw(){
+  if(!S){layarAwal();return}
+  if(S.hasil){
+    const h=S.hasil;
+    app.innerHTML=`<section>
+      <h2>Hasil <span class="badge">SIMULASI</span> Pemilu 2024</h2>
+      <div class="stats">
+        <div class="stat"><b>${(h.nat*100).toFixed(1)}%</b><span>Putaran I (jika mencalonkan)</span></div>
+        <div class="stat"><b>${h.kuat}/38</b><span>Provinsi ≥20%</span></div>
+        <div class="stat"><b>${h.kursi[S.p]||0}</b><span>Kursi partai Anda</span></div>
+        <div class="stat"><b>${S.pt}%</b><span>Ambang batas</span></div>
+      </div>
+      <p>Pilpres: <b>${h.pres}</b></p>
+      ${peta()}
+      <h3>Kursi DPR hasil simulasi</h3>
+      ${parlemen(h.kursi)}
+      ${tabel(["Partai","Suara","Kursi DPR"],Object.keys(h.nas).sort((a,b)=>h.nas[b]-h.nas[a]).map(q=>[lambang(q)+esc(q),(h.nas[q]*100).toFixed(2)+"%",h.kursi[q]||0]))}
+    </section>${kursiPerProvinsi()}`+simpanUI();
+    return;
+  }
+  const n=nasional(),s=suara(S.prov);
+  app.innerHTML=`
+  <section class="hero" style="border-color:${S.warna}">
+    <div class="stats">
+      <div class="stat"><b>${lambang(S.p)} ${esc(S.p)}</b><span>${tgl()}</span></div>
+      <div class="stat"><b>Rp${S.uang} M</b><span>Dana</span></div>
+      <div class="stat"><b>${Math.round(S.citra)}</b><span>Citra</span></div>
+      <div class="stat"><b>${S.loyal}</b><span>Loyalitas</span></div>
+      <div class="stat"><b>${S.ap}</b><span>Aksi tersisa</span></div>
+      <div class="stat"><b>${(n[S.p]*100).toFixed(2)}%</b><span>Elektabilitas nasional</span></div>
+    </div>
+    <div class="kv">DPT 2024: ${f(204807222)} · Ambang batas: <b>${S.pt}%</b> · Skandal: ${S.skandal}</div>
+  </section>
+  <section>🗳️ <b>Pemungutan suara: Rabu, 14 Februari 2024</b>. Tinggal <b>${sisa()} bulan</b>.
+    <progress max="14" value="${S.t}"></progress>
+  </section>
+  ${pesan?`<div class="toast" role="status">${esc(pesan)}</div>`:""}
+  ${S.ev!==null?`<section>
+    <h3>Peristiwa</h3>
+    <b>${esc(EV[S.ev][0])}</b><br>
+    ${EV[S.ev][1].map((o,j)=>`<button onclick="pilihEvent(${j})">${esc(o[0])}<small>Dana ${o[1]>=0?"+":""}${o[1]}, citra ${o[2]>=0?"+":""}${o[2]}, loyalitas ${o[3]>=0?"+":""}${o[3]}</small></button>`).join("")}
+  </section>`:""}
+  ${peta()}
+  <section>
+    <h3>Aksi partai</h3>
+    <select aria-label="Provinsi" onchange="S.prov=+this.value;draw()">
+      ${W.map((w,i)=>`<option value="${i}" ${i===S.prov?"selected":""}>${w.n} (${w.k} kursi)</option>`).join("")}
+    </select>
+    <span class="kv">Organisasi ${S.org[S.prov]||0}/15</span>
+    <div class="grid">${A.map((a,n)=>`<button class="ak" ${!S.ap||S.ev!==null||S.uang<hargaAksi(n)?"disabled":""} onclick="aksi(${n})">
+      <span class="t"><span class="ico">${a[0]}</span>${a[1]}</span>
+      <small>${efekTeks(a,n)}</small>
+      <small>${a[7]==="n"?"Nasional":"Provinsi terpilih"}</small>
+    </button>`).join("")}</div>
+    <p>Koalisi pencalonan presiden: <b>${koal()}/115 kursi</b>
+      <button onclick="lobi()" ${!S.ap||S.ev!==null||S.uang<10||koal()>=115?"disabled":""}>🤝 Lobi koalisi<small>Rp10 M, 1 aksi, +25 kursi</small></button>
+    </p>
+    <button class="primary" onclick="lanjut()"><b>Akhiri bulan</b><small>Dana +10, aksi kembali 3, citra menuju 50</small></button>
+  </section>
+  <section>
+    <h3>Catatan kegiatan</h3>
+    ${S.log.slice(0,6).map(esc).join("<br>")||"Belum ada kegiatan."}
+  </section>
+  ${partaiAll()}
+  ${simpanUI()}`;
+}
+draw();
+</script>
+</body></html>
